@@ -24,7 +24,7 @@ def parse_settings(lines: list[str]) -> dict:
             continue
 
         if line.startswith('- ') and current_list is not None:
-            current_list.append(line[2:].strip())
+            current_list.append(parse_value(line[2:].strip()))
             continue
 
         if ':' not in line:
@@ -39,22 +39,27 @@ def parse_settings(lines: list[str]) -> dict:
             current_list = settings[key]
         else:
             current_list = None
-
-            if value.lower() in ('true', 'yes'):
-                settings[key] = True
-            elif value.lower() in ('false', 'no'):
-                settings[key] = False
-            else:
-                try:
-                    settings[key] = int(value)
-                except ValueError:
-                    try:
-                        settings[key] = float(value.replace(',', '.'))
-                    except ValueError:
-                        settings[key] = value
+            settings[key] = parse_value(value)
 
     return settings
 
+
+def parse_value(value: str):
+    value = value.strip()
+
+    if value.lower() in ('true', 'yes'):
+        return True
+    if value.lower() in ('false', 'no'):
+        return False
+
+    try:
+        return int(value)
+    except ValueError:
+        try:
+            return float(value.replace(',', '.'))
+        except ValueError:
+            return value
+        
 def merge_by_key(rows: list[dict], extra: dict, key: str = 'id') -> list[dict]:
     result = []
 
@@ -69,3 +74,4 @@ import json
 
 def records_to_json(records: list[dict]) -> str:
     return json.dumps(records, ensure_ascii=False, indent=2, sort_keys=True)
+
