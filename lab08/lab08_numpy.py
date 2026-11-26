@@ -12,3 +12,8 @@ print(zeros)
 print(unknown_table)
 print(identity)
 
+print('Третий элемент: ', hours[2])
+print('Последний элемент: ', hours[-1])
+print('Элементы с индексами 2-5: ', hours[2:6])
+print('Каждый второй элемент: ', hours[::2])
+print('В обратном порядке: ', hours[::-1])
