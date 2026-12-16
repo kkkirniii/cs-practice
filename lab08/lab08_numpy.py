@@ -69,3 +69,17 @@ changed_matrix[1:4, 1:4] = 100
 
 print(changed_matrix)
 print(matrix)
+
+numbers = np.arange(12)
+#reshape(5,3) вызовет ошибку потому что не хватит элементов
+table = numbers.reshape(3, 4)
+transposed = table.T
+
+print(numbers)
+print(numbers.shape)
+
+print(table)
+print(table.shape)
+
+print(transposed)
+print(transposed.shape)
