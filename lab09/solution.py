@@ -19,3 +19,13 @@ def change_vector(values):
     arr[2:5] = 99
     arr[::2] = -1
     return arr.tolist()
+
+def cap_above(values, limits):
+    arr = np.asarray(values, dtype = float).copy()
+    arr[arr>limits] = limits
+    return arr.tolist()
+
+def celsius_to_fahrenheit(values):
+    arr = np.asarray(values, dtype=float)
+    fahrenheit = arr * 9 / 5 + 32
+    return fahrenheit.tolist()
