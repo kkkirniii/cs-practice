@@ -16,4 +16,20 @@ print('Третий элемент: ', hours[2])
 print('Последний элемент: ', hours[-1])
 print('Элементы с индексами 2-5: ', hours[2:6])
 print('Каждый второй элемент: ', hours[::2])
-print('В обратном порядке: ', hours[::-1])
+print('В обратном порядке: ', hours[::-1], '\n')
+
+temperatures = np.array([
+    [12, 14, 13, 15],
+    [11, 13, 16, 17],
+    [10, 12, 15, 18],
+])
+
+print('Форма: ', temperatures.shape)
+print('Число измерений: ',temperatures.ndim)
+print('Число элементов: ',temperatures.size)
+print(temperatures[1,2])
+print(temperatures[0])
+print(temperatures[:,-1])
+print(temperatures[:2, 1:])
+center = temperatures[0:2, 1:3]
+print(center)
