@@ -7,10 +7,6 @@ unknown_table = np.full((2,3), -1)
 identity = np.eye(3)
 
 print(hours)
-print(line)
-print(zeros)
-print(unknown_table)
-print(identity)
 
 print('Третий элемент: ', hours[2])
 print('Последний элемент: ', hours[-1])
