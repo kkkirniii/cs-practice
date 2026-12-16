@@ -33,3 +33,11 @@ print(temperatures[:,-1])
 print(temperatures[:2, 1:])
 center = temperatures[0:2, 1:3]
 print(center)
+
+matrix = np.arange(1,26).reshape(5,5)
+print(matrix)
+print(matrix[:3, :], np.shape(matrix[:3, :]))
+print(matrix[-2:, :], np.shape(matrix[-2:, :]))
+print(matrix[:, :2], np.shape(matrix[:, :2]))
+print(matrix[1:4, 2:5], np.shape(matrix[1:4, 2:5]))
+print(matrix[-2:, -2:], np.shape(matrix[-2:, -2:]))
